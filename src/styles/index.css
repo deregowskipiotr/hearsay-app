@@ -1,0 +1,87 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@import "tailwindcss";
+
+@theme {
+  --color-base: #161423;
+  --color-raised: #1F1B2E;
+  --color-overlay: #2A2540;
+
+  --color-ink: #F0E9DD;
+  --color-ink-muted: #B3A9C2;
+  --color-ink-subtle: #8D85A3;
+
+  --color-accent: #FF6A3D;
+  --color-on-accent: #161423;
+
+  --color-line: #F0E9DD1F;
+  --color-rule: #F0E9DD66;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+
+  --font-display: "Archivo Variable", sans-serif;
+  --font-body: "Newsreader Variable", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --text-headline: clamp(2.5rem, 4vw, 4.5rem);
+  --text-secret: clamp(1.25rem, 1.6vw, 1.75rem);
+  --text-body: 1.125rem;
+  --text-dateline: 0.8125rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-overlay);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
