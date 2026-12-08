@@ -7,31 +7,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-base: #161423;
-  --color-raised: #1F1B2E;
-  --color-overlay: #2A2540;
+  /* Opulent Smoked Obsidian, Cognac & Champagne Palette */
+  --color-base: #140B07;
+  --color-raised: #1E120C;
+  --color-overlay: #281811;
+  --color-mahogany: #5A2B1E;
+  --color-copper: #B4683C;
 
-  --color-ink: #F0E9DD;
-  --color-ink-muted: #B3A9C2;
-  --color-ink-subtle: #8D85A3;
+  --color-ink: #FFF1D6;
+  --color-ink-muted: #D6BE9E;
+  --color-ink-subtle: #B08F71;
 
-  --color-accent: #FF6A3D;
-  --color-on-accent: #161423;
+  --color-accent: #F2C98A;
+  --color-on-accent: #140B07;
 
-  --color-line: #F0E9DD1F;
-  --color-rule: #F0E9DD66;
+  --color-line: #F2C98A24;
+  --color-rule: #B4683C66;
 
-  --radius-sm: 2px;
-  --radius-md: 6px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 
   --font-display: "Archivo Variable", sans-serif;
   --font-body: "Newsreader Variable", serif;
   --font-mono: "IBM Plex Mono", monospace;
 
-  --text-headline: clamp(2.5rem, 4vw, 4.5rem);
-  --text-secret: clamp(1.25rem, 1.6vw, 1.75rem);
-  --text-body: 1.125rem;
-  --text-dateline: 0.8125rem;
+  --text-headline: clamp(2.125rem, 3.3vw, 3.6rem);
+  --text-secret: clamp(1.2rem, 1.5vw, 1.6rem);
+  --text-body: 1.0625rem;
+  --text-dateline: 0.78125rem;
 }
 
 @layer base {
@@ -47,10 +51,22 @@
   body {
     min-height: 100dvh;
     background-color: var(--color-base);
+    background-image:
+      radial-gradient(
+        ellipse 80% 55% at 15% 0%,
+        rgba(90, 43, 30, 0.28) 0%,
+        rgba(20, 11, 7, 0) 68%
+      ),
+      radial-gradient(
+        ellipse 55% 45% at 88% 100%,
+        rgba(180, 104, 60, 0.11) 0%,
+        rgba(20, 11, 7, 0) 70%
+      );
+    background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: var(--text-body);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   h1,
@@ -60,12 +76,12 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background-color: var(--color-overlay);
+    background-color: rgba(90, 43, 30, 0.85);
     color: var(--color-ink);
   }
 
@@ -83,5 +99,57 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+@layer components {
+  .surface-obsidian {
+    background: linear-gradient(
+      155deg,
+      rgba(90, 43, 30, 0.24) 0%,
+      rgba(30, 18, 12, 0.86) 46%,
+      rgba(20, 11, 7, 0.94) 100%
+    );
+    border: 1px solid rgba(242, 201, 138, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 241, 214, 0.09),
+      0 18px 40px -20px rgba(20, 11, 7, 0.88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .surface-obsidian-elevated {
+    background: linear-gradient(
+      160deg,
+      rgba(90, 43, 30, 0.36) 0%,
+      rgba(40, 24, 17, 0.94) 55%,
+      rgba(24, 14, 9, 0.97) 100%
+    );
+    border: 1px solid rgba(242, 201, 138, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 241, 214, 0.14),
+      0 24px 56px -18px rgba(20, 11, 7, 0.92);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .input-obsidian {
+    background: rgba(30, 18, 12, 0.82);
+    border: 1px solid rgba(242, 201, 138, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 241, 214, 0.05);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .input-obsidian:hover {
+    border-color: rgba(242, 201, 138, 0.38);
+  }
+
+  .input-obsidian:focus {
+    background: rgba(40, 24, 17, 0.92);
+    border-color: rgba(242, 201, 138, 0.58);
   }
 }

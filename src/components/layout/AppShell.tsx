@@ -21,7 +21,7 @@ export function AppShell({
     .join(' ');
 
   return (
-    <div className="flex min-h-dvh flex-col bg-base text-ink">
+    <div className="flex min-h-dvh flex-col bg-transparent text-ink">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:border focus:border-line focus:bg-overlay focus:px-4 focus:py-2.5 focus:font-mono focus:text-dateline focus:uppercase focus:tracking-widest focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink"

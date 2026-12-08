@@ -9,13 +9,13 @@ export interface MastheadProps {
 
 export function Masthead({ dateline, right }: MastheadProps) {
   return (
-    <header className="flex items-center justify-between gap-6 border-b-2 border-rule pb-3">
+    <header className="flex items-center justify-between gap-6 border-b border-rule pb-4">
       <div className="flex items-baseline gap-6">
-        <span className="font-display text-2xl font-bold tracking-tight text-ink">
+        <span className="font-display text-2xl font-medium tracking-tight text-ink">
           {COPY.wordmark}
         </span>
         {dateline ? (
-          <span className="font-mono text-dateline uppercase tracking-widest text-ink-muted">
+          <span className="font-mono text-dateline uppercase tracking-[0.16em] text-ink-subtle">
             {dateline}
           </span>
         ) : null}

@@ -11,6 +11,7 @@ import { ScenarioImage } from '@/components/scenario/ScenarioImage';
 import { COPY } from '@/copy';
 import { useCountdown } from '@/hooks/useCountdown';
 import { useFocusOnPhaseChange } from '@/hooks/useFocusOnPhaseChange';
+import { navigate } from '@/lib/route';
 import { useRoomStore } from '@/state/roomStore';
 import {
   selectIAmReady,
@@ -30,6 +31,7 @@ export function ScenarioScreen() {
   const addTime = useRoomStore((state) => state.addTime);
   const reveal = useRoomStore((state) => state.reveal);
   const next = useRoomStore((state) => state.next);
+  const leave = useRoomStore((state) => state.leave);
 
   const scenario = useRoomStore(selectScenario);
   const myBrief = useRoomStore(selectMyBrief);
@@ -51,7 +53,9 @@ export function ScenarioScreen() {
     setSettledScenarioId(currentScenarioId);
   }, [currentScenarioId]);
 
-  const runOnceTransition = async (action: () => Promise<void>): Promise<void> => {
+  const runOnceTransition = async (
+    action: () => Promise<void>,
+  ): Promise<void> => {
     if (transitioning) {
       return;
     }
@@ -61,6 +65,11 @@ export function ScenarioScreen() {
     } finally {
       setTransitioning(false);
     }
+  };
+
+  const handleLeave = (): void => {
+    leave();
+    navigate('/');
   };
 
   if (room === null || scenario === null || myBrief === null) {
@@ -83,7 +92,7 @@ export function ScenarioScreen() {
   return (
     <div
       data-scenario-status={viewStatus}
-      className="mx-auto flex w-full max-w-360 min-h-0 flex-1 flex-col px-6 py-4 lg:px-10 lg:py-5"
+      className="mx-auto flex w-full max-w-[1440px] min-h-0 flex-1 flex-col px-6 py-4 lg:px-10 lg:py-5"
     >
       <Masthead
         dateline={editionDateline}
@@ -95,11 +104,12 @@ export function ScenarioScreen() {
             onAddTime={() => void addTime(ADD_TWO_MINUTES_SECONDS)}
             onReveal={() => void runOnceTransition(reveal)}
             onSkip={() => void runOnceTransition(next)}
+            onLeave={handleLeave}
           />
         }
       />
 
-      <div className="mt-5 grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="mt-5 grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-9">
         <div className="flex min-h-0 items-center lg:col-span-7">
           <ScenarioImage
             key={scenario.id}
@@ -114,29 +124,29 @@ export function ScenarioScreen() {
             <h1
               ref={headingRef}
               tabIndex={-1}
-              style={{ fontStretch: '75%' }}
-              className="font-display text-headline leading-[1.03] font-bold tracking-tight text-ink focus:outline-none"
+              style={{ fontStretch: '94%' }}
+              className="font-display text-headline leading-[1.08] font-medium tracking-tight text-ink focus:outline-none"
             >
               {scenario.headline}
             </h1>
 
             <section
               aria-labelledby="scenario-secret-heading"
-              className="rounded-md border border-line bg-raised p-4 xl:p-6"
+              className="surface-obsidian rounded-lg p-5 xl:p-6"
             >
               <span
                 id="scenario-secret-heading"
-                className="inline-block rounded-sm bg-accent px-2.5 py-1 font-mono text-dateline font-medium uppercase tracking-widest text-on-accent"
+                className="inline-block rounded-sm bg-accent px-2.5 py-1 font-mono text-dateline font-medium uppercase tracking-[0.16em] text-on-accent"
               >
                 {COPY.scenario.secretStamp}
               </span>
-              <p className="mt-3 font-body text-secret leading-snug text-ink">
+              <p className="mt-3.5 font-body text-secret leading-snug text-ink">
                 {myBrief.secret}
               </p>
             </section>
 
             <p className="font-body text-body leading-snug text-ink-muted">
-              <span className="mr-2 font-mono text-dateline uppercase tracking-widest text-ink-subtle">
+              <span className="mr-2 font-mono text-dateline uppercase tracking-[0.16em] text-ink-subtle">
                 {COPY.scenario.goalPrefix}
               </span>
               <span className="text-ink">{myBrief.goal}</span>

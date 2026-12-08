@@ -76,12 +76,12 @@ export function LandingScreen() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-8 py-12">
-      <header className="border-b-2 border-rule pb-8">
+      <header className="border-b border-rule pb-8">
         <h1
           ref={headingRef}
           tabIndex={-1}
-          style={{ fontStretch: '80%' }}
-          className="font-display text-headline leading-none font-bold tracking-tight text-ink focus:outline-none"
+          style={{ fontStretch: '94%' }}
+          className="font-display text-headline leading-[1.06] font-medium tracking-tight text-ink focus:outline-none"
         >
           {COPY.wordmark}
         </h1>
@@ -90,7 +90,7 @@ export function LandingScreen() {
         </p>
       </header>
 
-      <div className="mt-8 space-y-8">
+      <div className="surface-obsidian mt-8 space-y-7 rounded-lg p-7 sm:p-8">
         <div>
           <Button
             variant="primary"
@@ -102,8 +102,8 @@ export function LandingScreen() {
           </Button>
         </div>
 
-        <div className="border-t border-line pt-8">
-          <p className="font-mono text-dateline uppercase tracking-widest text-ink-subtle">
+        <div className="border-t border-line pt-7">
+          <p className="font-mono text-dateline uppercase tracking-[0.16em] text-ink-subtle">
             {COPY.landing.joinDivider}
           </p>
 
@@ -112,10 +112,10 @@ export function LandingScreen() {
             noValidate
             className="mt-4 flex flex-wrap items-end gap-3"
           >
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <label
                 htmlFor="room-code-input"
-                className="font-mono text-dateline uppercase tracking-widest text-ink-subtle"
+                className="font-mono text-dateline uppercase tracking-[0.16em] text-ink-subtle"
               >
                 {COPY.landing.codeLabel}
               </label>
@@ -133,7 +133,7 @@ export function LandingScreen() {
                   }
                 }}
                 placeholder={COPY.landing.codePlaceholder}
-                className="min-h-11 w-56 rounded-md border border-line bg-raised px-4 font-mono text-body uppercase tracking-widest text-ink placeholder:text-ink-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="input-obsidian min-h-11 w-56 rounded-md px-4 font-mono text-body uppercase tracking-[0.16em] text-ink placeholder:text-ink-subtle/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               />
             </div>
 

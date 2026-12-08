@@ -22,7 +22,7 @@ export function RevealConfirm({
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="fixed inset-0 z-40 bg-base/85" />
+        <AlertDialog.Overlay className="fixed inset-0 z-40 bg-base/80 backdrop-blur-xs" />
         <AlertDialog.Content
           onOpenAutoFocus={(event) => {
             event.preventDefault();
@@ -34,9 +34,9 @@ export function RevealConfirm({
               returnFocusRef.current.focus();
             }
           }}
-          className="fixed top-1/2 left-1/2 z-50 w-[min(92vw,28rem)] -translate-x-1/2 -translate-y-1/2 rounded-md border border-line bg-overlay p-7 focus:outline-none"
+          className="surface-obsidian-elevated fixed top-1/2 left-1/2 z-50 w-[min(92vw,28rem)] -translate-x-1/2 -translate-y-1/2 rounded-lg p-7 focus:outline-none"
         >
-          <AlertDialog.Title className="font-display text-2xl font-bold tracking-tight text-ink">
+          <AlertDialog.Title className="font-display text-2xl font-medium tracking-tight text-ink">
             {COPY.revealConfirm.title}
           </AlertDialog.Title>
           <AlertDialog.Description className="mt-3 font-body text-body text-ink-muted">

@@ -1,5 +1,13 @@
 import { useRef, useState } from 'react';
-import { Ellipsis, Eye, Pause, Play, Plus, SkipForward } from 'lucide-react';
+import {
+  Ellipsis,
+  Eye,
+  LogOut,
+  Pause,
+  Play,
+  Plus,
+  SkipForward,
+} from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
 
 import { RevealConfirm } from '@/components/room/RevealConfirm';
@@ -14,10 +22,11 @@ export interface ControlsMenuProps {
   onAddTime: () => void;
   onReveal: () => void;
   onSkip: () => void;
+  onLeave: () => void;
 }
 
 const MENU_ITEM_CLASSES =
-  'flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2 font-body text-body text-ink outline-none select-none data-[highlighted]:bg-raised data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40';
+  'flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-sm px-3.5 py-2 font-body text-body text-ink outline-none select-none transition-colors duration-150 data-[highlighted]:bg-mahogany/45 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40';
 
 export function ControlsMenu({
   timerStatus,
@@ -26,6 +35,7 @@ export function ControlsMenu({
   onAddTime,
   onReveal,
   onSkip,
+  onLeave,
 }: ControlsMenuProps) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -52,7 +62,7 @@ export function ControlsMenu({
           <DropdownMenu.Content
             align="end"
             sideOffset={8}
-            className="z-30 min-w-56 rounded-md border border-line bg-overlay p-1.5"
+            className="surface-obsidian-elevated z-30 min-w-60 rounded-md p-1.5"
           >
             <DropdownMenu.Item
               disabled={isReading}
@@ -105,6 +115,20 @@ export function ControlsMenu({
                 className="text-ink-muted"
               />
               <span>{COPY.controls.skipScenario}</span>
+            </DropdownMenu.Item>
+
+            <DropdownMenu.Separator className="my-1.5 h-px bg-line" />
+
+            <DropdownMenu.Item
+              onSelect={onLeave}
+              className={MENU_ITEM_CLASSES}
+            >
+              <LogOut
+                size={16}
+                aria-hidden="true"
+                className="text-ink-muted"
+              />
+              <span>{COPY.controls.backToMainPage}</span>
             </DropdownMenu.Item>
           </DropdownMenu.Content>
         </DropdownMenu.Portal>

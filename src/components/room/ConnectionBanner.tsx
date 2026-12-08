@@ -21,7 +21,7 @@ export function ConnectionBanner({ status }: ConnectionBannerProps) {
     <div
       role={isError ? 'alert' : 'status'}
       aria-live={isError ? 'assertive' : 'polite'}
-      className="border-b border-line bg-overlay px-8 py-2.5 text-ink"
+      className="surface-obsidian-elevated border-x-0 border-t-0 px-8 py-2.5 text-ink"
     >
       <div className="mx-auto flex max-w-[1440px] items-center gap-3">
         <WifiOff
@@ -29,7 +29,7 @@ export function ConnectionBanner({ status }: ConnectionBannerProps) {
           aria-hidden="true"
           className="shrink-0 text-ink-muted"
         />
-        <span className="font-mono text-dateline uppercase tracking-widest text-ink">
+        <span className="font-mono text-dateline uppercase tracking-[0.14em] text-ink">
           {message}
         </span>
       </div>

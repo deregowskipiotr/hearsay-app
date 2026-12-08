@@ -44,7 +44,7 @@ export function ScenarioImage({ src, alt, onSettled }: ScenarioImageProps) {
   }, [src, onSettled]);
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-line bg-raised lg:max-h-[calc(100dvh-9rem)]">
+    <div className="surface-obsidian relative aspect-[4/3] w-full overflow-hidden rounded-lg lg:max-h-[calc(100dvh-9rem)]">
       {status !== 'error' ? (
         <img
           ref={imgRef}
@@ -67,20 +67,20 @@ export function ScenarioImage({ src, alt, onSettled }: ScenarioImageProps) {
         <div
           role="status"
           aria-label={COPY.scenario.imageLoading}
-          className="absolute inset-0 flex items-center justify-center bg-raised p-8"
+          className="absolute inset-0 flex items-center justify-center p-8"
         >
-          <div className="h-full w-full rounded-sm border border-line bg-base/40" />
+          <div className="h-full w-full rounded-md border border-line bg-base/40" />
         </div>
       ) : null}
 
       {status === 'error' ? (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-raised p-8 text-center">
+        <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center">
           <ImageOff
             size={28}
             aria-hidden="true"
-            className="text-ink-subtle"
+            className="text-copper"
           />
-          <p className="font-mono text-dateline uppercase tracking-widest text-ink-subtle">
+          <p className="font-mono text-dateline uppercase tracking-[0.16em] text-ink-subtle">
             {COPY.scenario.imageFallbackLabel}
           </p>
           <p className="max-w-[40ch] font-body text-body leading-relaxed text-ink-muted">

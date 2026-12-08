@@ -68,26 +68,28 @@ export function RoomClosedScreen({ reason }: RoomClosedScreenProps) {
       <Masthead dateline={COPY.closed.dateline} />
 
       <div className="my-auto max-w-2xl space-y-6 py-10">
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          style={{ fontStretch: '80%' }}
-          className="font-display text-headline leading-[1.04] font-bold tracking-tight text-ink focus:outline-none"
-        >
-          {heading}
-        </h1>
-        <p className="font-body text-secret leading-snug text-ink-muted">
-          {body}
-        </p>
-        <div className="pt-2">
-          <Button
-            variant="primary"
-            size="lg"
-            disabled={busy}
-            onClick={() => void handleStartNewRoom()}
+        <div className="surface-obsidian space-y-6 rounded-lg p-8">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            style={{ fontStretch: '94%' }}
+            className="font-display text-headline leading-[1.08] font-medium tracking-tight text-ink focus:outline-none"
           >
-            {COPY.closed.startNewRoom}
-          </Button>
+            {heading}
+          </h1>
+          <p className="font-body text-secret leading-snug text-ink-muted">
+            {body}
+          </p>
+          <div className="pt-2">
+            <Button
+              variant="primary"
+              size="lg"
+              disabled={busy}
+              onClick={() => void handleStartNewRoom()}
+            >
+              {COPY.closed.startNewRoom}
+            </Button>
+          </div>
         </div>
       </div>
     </div>

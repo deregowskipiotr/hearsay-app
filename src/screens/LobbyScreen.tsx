@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { ArrowLeft, Check, Copy } from 'lucide-react';
 
 import { Masthead } from '@/components/layout/Masthead';
 import { Button } from '@/components/ui/Button';
 import { COPY } from '@/copy';
 import { useFocusOnPhaseChange } from '@/hooks/useFocusOnPhaseChange';
-import { roomPath } from '@/lib/route';
+import { navigate, roomPath } from '@/lib/route';
 import { useRoomStore } from '@/state/roomStore';
 
 const COPIED_RESET_MS = 2_500;
@@ -13,6 +13,7 @@ const COPIED_RESET_MS = 2_500;
 export function LobbyScreen() {
   const headingRef = useFocusOnPhaseChange('lobby');
   const room = useRoomStore((state) => state.room);
+  const leave = useRoomStore((state) => state.leave);
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -27,6 +28,11 @@ export function LobbyScreen() {
   if (room === null) {
     return null;
   }
+
+  const handleLeave = (): void => {
+    leave();
+    navigate('/');
+  };
 
   const handleCopyLink = async (): Promise<void> => {
     const shareUrl = `${window.location.origin}${roomPath(room.code)}`;
@@ -47,15 +53,23 @@ export function LobbyScreen() {
 
   return (
     <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col px-8 py-6 lg:px-10">
-      <Masthead dateline={COPY.lobby.dateline} />
+      <Masthead
+        dateline={COPY.lobby.dateline}
+        right={
+          <Button variant="ghost" size="md" onClick={handleLeave}>
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>{COPY.controls.backToMainPage}</span>
+          </Button>
+        }
+      />
 
       <div className="my-auto flex flex-col items-start gap-8 py-10">
-        <div className="space-y-2">
-          <p className="font-mono text-dateline uppercase tracking-widest text-ink-subtle">
+        <div className="space-y-3">
+          <p className="font-mono text-dateline uppercase tracking-[0.16em] text-ink-subtle">
             {COPY.lobby.roomCodeLabel}
           </p>
-          <div className="rounded-md border border-line bg-raised px-8 py-6">
-            <p className="font-mono text-5xl font-medium uppercase tracking-widest text-ink md:text-6xl">
+          <div className="surface-obsidian rounded-lg px-9 py-7">
+            <p className="font-mono text-5xl font-medium uppercase tracking-[0.18em] text-ink md:text-6xl">
               {room.code}
             </p>
           </div>

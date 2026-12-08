@@ -69,6 +69,7 @@ export interface AppCopy {
     readonly addTwoMinutes: string;
     readonly revealNow: string;
     readonly skipScenario: string;
+    readonly backToMainPage: string;
   };
   readonly revealConfirm: {
     readonly title: string;
@@ -183,6 +184,7 @@ export const COPY: AppCopy = {
     addTwoMinutes: '+2 minutes',
     revealNow: 'Reveal now',
     skipScenario: 'Skip scenario',
+    backToMainPage: 'Back to main page',
   },
   revealConfirm: {
     title: 'Reveal both secrets now?',

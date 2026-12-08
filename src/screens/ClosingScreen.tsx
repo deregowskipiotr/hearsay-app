@@ -36,26 +36,29 @@ export function ClosingScreen() {
         <h1
           ref={headingRef}
           tabIndex={-1}
-          style={{ fontStretch: '80%' }}
-          className="font-display text-headline leading-[1.04] font-bold tracking-tight text-ink focus:outline-none"
+          style={{ fontStretch: '94%' }}
+          className="font-display text-headline leading-[1.08] font-medium tracking-tight text-ink focus:outline-none"
         >
           {COPY.closing.heading}
         </h1>
 
-        <section aria-labelledby="closing-headlines-heading">
+        <section
+          aria-labelledby="closing-headlines-heading"
+          className="surface-obsidian rounded-lg p-7"
+        >
           <h2
             id="closing-headlines-heading"
-            className="mb-3 font-mono text-dateline font-normal uppercase tracking-widest text-ink-subtle"
+            className="mb-3 font-mono text-dateline font-normal uppercase tracking-[0.16em] text-ink-subtle"
           >
             {COPY.closing.listLabel}
           </h2>
-          <ol className="divide-y divide-line border-y border-line">
+          <ol className="divide-y divide-line border-t border-line">
             {headlines.map((item, index) => (
               <li key={item.id} className="flex items-baseline gap-6 py-4">
-                <span className="font-mono text-dateline uppercase tracking-widest text-ink-subtle">
+                <span className="font-mono text-dateline uppercase tracking-[0.16em] text-ink-subtle">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="font-display text-xl font-bold tracking-tight text-ink">
+                <span className="font-display text-xl font-medium tracking-tight text-ink">
                   {item.headline}
                 </span>
               </li>
