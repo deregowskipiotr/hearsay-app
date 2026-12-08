@@ -109,7 +109,7 @@ export function ScenarioScreen() {
         }
       />
 
-      <div className="mt-5 grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-9">
+      <div className="mt-5 grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-9 2xl:my-auto 2xl:flex-none">
         <div className="flex min-h-0 items-center lg:col-span-7">
           <ScenarioImage
             key={scenario.id}
