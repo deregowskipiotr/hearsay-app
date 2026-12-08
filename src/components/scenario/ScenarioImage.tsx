@@ -44,7 +44,7 @@ export function ScenarioImage({ src, alt, onSettled }: ScenarioImageProps) {
   }, [src, onSettled]);
 
   return (
-    <div className="surface-obsidian relative aspect-[4/3] w-full overflow-hidden rounded-lg lg:max-h-[calc(100dvh-9rem)]">
+    <div className="surface-obsidian relative aspect-4/3 w-full overflow-hidden rounded-lg lg:max-h-[calc(100dvh-9rem)]">
       {status !== 'error' ? (
         <img
           ref={imgRef}

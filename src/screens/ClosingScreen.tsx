@@ -29,7 +29,7 @@ export function ClosingScreen() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col px-8 py-6 lg:px-10">
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-8 py-6 lg:px-10">
       <Masthead dateline={COPY.closing.dateline} />
 
       <div className="my-auto max-w-3xl space-y-8 py-8">

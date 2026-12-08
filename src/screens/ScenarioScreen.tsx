@@ -92,7 +92,7 @@ export function ScenarioScreen() {
   return (
     <div
       data-scenario-status={viewStatus}
-      className="mx-auto flex w-full max-w-[1440px] min-h-0 flex-1 flex-col px-6 py-4 lg:px-10 lg:py-5"
+      className="mx-auto flex w-full max-w-360 min-h-0 flex-1 flex-col px-6 py-4 lg:px-10 lg:py-5"
     >
       <Masthead
         dateline={editionDateline}

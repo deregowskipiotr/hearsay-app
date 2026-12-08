@@ -52,7 +52,7 @@ export function LobbyScreen() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col px-8 py-6 lg:px-10">
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-8 py-6 lg:px-10">
       <Masthead
         dateline={COPY.lobby.dateline}
         right={
